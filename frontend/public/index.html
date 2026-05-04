@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LuxEstate — Premium Real Estate</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1E2A38;--navy2:#243447;--gold:#C8A96A;--goldd:#b8944f;
+  --bg:#F8F9FA;--white:#fff;--border:#e2e8f0;--text:#343A40;--muted:#6c757d;
+  --r:10px;--rs:6px;
+  --s1:0 1px 4px rgba(0,0,0,.08);--s2:0 4px 20px rgba(0,0,0,.12);--s3:0 8px 40px rgba(0,0,0,.16);
+}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+/* NAV */
+.nav{background:var(--navy);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;position:sticky;top:0;z-index:99;box-shadow:0 2px 16px rgba(0,0,0,.3)}
+.nav-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.nav-logo{width:34px;height:34px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.nav-name{font-size:1.2rem;font-weight:700;color:#fff;letter-spacing:.3px}
+.nav-name em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:.1rem}
+.nav-links a{color:#b0bec5;text-decoration:none;font-size:.88rem;font-weight:500;padding:.4rem .85rem;border-radius:var(--rs);transition:.2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.btn{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem 1.2rem;border-radius:var(--rs);font-size:.85rem;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:.2s;font-family:inherit;white-space:nowrap}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:var(--goldd);transform:translateY(-1px);box-shadow:0 4px 14px rgba(200,169,106,.4)}
+.btn-outline{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}
+.btn-outline:hover{background:var(--gold);color:var(--navy)}
+.btn-lg{padding:.75rem 2rem;font-size:.95rem;border-radius:8px}
+.btn-sm{padding:.3rem .75rem;font-size:.8rem}
+.btn-danger{background:#dc3545;color:#fff}.btn-danger:hover{background:#c82333}
+.btn-success{background:#28a745;color:#fff}.btn-success:hover{background:#218838}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#1E2A38 0%,#1a3a5c 50%,#0f2540 100%);padding:7rem 2rem 5rem;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:var(--bg);clip-path:ellipse(55% 100% at 50% 100%)}
+.hero-inner{position:relative;max-width:680px;margin:0 auto}
+.hero-pill{display:inline-block;background:rgba(200,169,106,.15);border:1px solid rgba(200,169,106,.35);color:var(--gold);font-size:.75rem;font-weight:600;padding:.3rem 1rem;border-radius:20px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;color:#fff;line-height:1.15;margin-bottom:1.25rem}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#90a4b7;font-size:1.05rem;margin-bottom:2.5rem;max-width:500px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:4rem}
+.hero-stats{display:flex;justify-content:center;gap:3.5rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.08)}
+.hstat .n{font-size:1.9rem;font-weight:800;color:var(--gold)}
+.hstat .l{font-size:.75rem;color:#78909c;text-transform:uppercase;letter-spacing:.8px;margin-top:.15rem}
+
+/* FEATURES */
+.wrap{max-width:1180px;margin:0 auto;padding:3.5rem 2rem}
+.sec-label{font-size:.75rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:.4rem}
+.sec-title{font-size:1.7rem;font-weight:800;color:var(--navy);margin-bottom:2rem}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.25rem}
+.feat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;box-shadow:var(--s1);transition:.25s;border-top:3px solid var(--gold)}
+.feat-card:hover{transform:translateY(-3px);box-shadow:var(--s2)}
+.feat-icon{width:46px;height:46px;background:rgba(200,169,106,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem}
+.feat-card h3{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:.4rem}
+.feat-card p{font-size:.84rem;color:var(--muted);line-height:1.55}
+
+/* PROPERTY PREVIEW */
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.25rem;margin-bottom:2rem}
+.pcard{background:var(--white);border-radius:var(--r);overflow:hidden;border:1px solid var(--border);box-shadow:var(--s1);transition:.25s}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--s3)}
+.pcard-img{height:160px;background:linear-gradient(135deg,#1E2A38,#1a3a5c);display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative}
+.pbadge{position:absolute;top:10px;left:10px;font-size:.68rem;font-weight:700;padding:.2rem .6rem;border-radius:20px;text-transform:uppercase;letter-spacing:.4px}
+.pbadge.rent{background:#0d6efd;color:#fff}
+.pbadge.own{background:#198754;color:#fff}
+.pcard-body{padding:1.1rem}
+.pcard-body h3{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard-body .loc{font-size:.8rem;color:var(--muted);margin-bottom:.5rem}
+.pcard-body .price{font-size:1.1rem;font-weight:800;color:var(--navy)}
+.pcard-body .price span{font-size:.75rem;font-weight:400;color:var(--muted)}
+.view-all{display:flex;justify-content:center;margin-top:1.5rem}
+
+/* STATS BAR */
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem;margin-bottom:3rem}
+.sbar-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.25rem;box-shadow:var(--s1);display:flex;align-items:center;gap:.85rem;transition:.2s;color:inherit}
+.sbar-card:hover{transform:translateY(-2px);box-shadow:var(--s2);border-color:var(--gold)}
+.sbar-icon{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.sbar-icon.g{background:rgba(200,169,106,.12)}
+.sbar-icon.b{background:rgba(30,42,56,.07)}
+.sbar-icon.gr{background:rgba(40,167,69,.1)}
+.sbar-icon.r{background:rgba(13,110,253,.1)}
+.sbar-num{font-size:1.4rem;font-weight:800;color:var(--navy);line-height:1}
+.sbar-lbl{font-size:.75rem;color:var(--muted);margin-top:.15rem}
+
+/* FOOTER */
+.footer{background:var(--navy);color:#607d8b;text-align:center;padding:1.75rem;font-size:.82rem;margin-top:2rem}
+.footer strong{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">🏠</div>
+    <div class="nav-name">Lux<em>Estate</em></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Properties</a>
+  </div>
+  <div class="nav-right" id="navRight">
+    <a href="login.html" class="btn btn-gold btn-sm">Sign In</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-pill">✦ Premium Real Estate Platform</div>
+    <h1>Find Your <span>Dream Property</span><br>With Confidence</h1>
+    <p>Discover curated listings, exclusive projects, and seamless applications — all in one place.</p>
+    <div class="hero-btns">
+      <a href="dashboard.html" class="btn btn-gold btn-lg">🏠 Browse Properties</a>
+      <a href="login.html" class="btn btn-outline btn-lg">Sign In →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="n">500+</div><div class="l">Properties</div></div>
+      <div class="hstat"><div class="n">120+</div><div class="l">Projects</div></div>
+      <div class="hstat"><div class="n">2,400+</div><div class="l">Happy Clients</div></div>
+      <div class="hstat"><div class="n">15 Yrs</div><div class="l">Experience</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <!-- Live Stats Bar -->
+  <div class="stats-bar">
+    <a href="dashboard.html" class="sbar-card" style="text-decoration:none"><div class="sbar-icon g">🏠</div><div><div class="sbar-num" id="statProps">…</div><div class="sbar-lbl">Properties Listed</div></div></a>
+    <a href="dashboard.html#projs-ongoing" class="sbar-card" style="text-decoration:none"><div class="sbar-icon b">🏗️</div><div><div class="sbar-num" id="statProjs">…</div><div class="sbar-lbl">Active Projects</div></div></a>
+    <a href="dashboard.html#props-rent" class="sbar-card" style="text-decoration:none"><div class="sbar-icon gr">🔑</div><div><div class="sbar-num" id="statRent">…</div><div class="sbar-lbl">For Rent</div></div></a>
+    <a href="dashboard.html#props-own" class="sbar-card" style="text-decoration:none"><div class="sbar-icon r">🏡</div><div><div class="sbar-num" id="statOwn">…</div><div class="sbar-lbl">For Sale</div></div></a>
+  </div>
+
+  <!-- Latest Properties -->
+  <div class="sec-label">Live Listings</div>
+  <div class="sec-title">Latest Properties</div>
+  <div id="latestProps" class="prop-grid"></div>
+  <div class="view-all">
+    <a href="dashboard.html" class="btn btn-gold">View All Properties →</a>
+  </div>
+
+  <!-- Features -->
+  <div style="margin-top:3.5rem">
+    <div class="sec-label">Why Choose Us</div>
+    <div class="sec-title">Everything You Need</div>
+    <div class="feat-grid" id="featGrid"></div>
+  </div>
+</div>
+
+<footer class="footer">© 2025 <strong>LuxEstate</strong>. All rights reserved.</footer>
+
+<script src="../assets/js/api.js"></script>
+<script>
+const u = JSON.parse(localStorage.getItem('user'));
+if (u) {
+  document.getElementById('navRight').innerHTML =
+    `<span style="color:#b0bec5;font-size:.85rem">${u.name}</span>
+     <button class="btn btn-gold btn-sm" onclick="localStorage.clear();location.href='login.html'">Logout</button>`;
+}
+
+const icons = {apartment:'🏢',house:'🏡',villa:'🏰',commercial:'🏬',land:'🌿'};
+
+async function loadHomepage() {
+  const [properties, projects] = await Promise.all([
+    api.get('/properties'),
+    api.get('/projects'),
+  ]);
+
+  // Stats bar
+  const forRent = properties.filter(p => p.listing_type === 'rent');
+  const forSale = properties.filter(p => p.listing_type === 'own');
+  document.getElementById('statProps').textContent = properties.length;
+  document.getElementById('statProjs').textContent = projects.filter(p => p.status === 'ongoing').length;
+  document.getElementById('statRent').textContent  = forRent.length;
+  document.getElementById('statOwn').textContent   = forSale.length;
+
+  // Hero stats (live)
+  document.querySelector('.hstat:nth-child(1) .n').textContent = properties.length || '0';
+  document.querySelector('.hstat:nth-child(3) .n').textContent = projects.length || '0';
+
+  // Latest 6 properties
+  const latest = [...properties].reverse().slice(0, 6);
+  const lp = document.getElementById('latestProps');
+  if (!latest.length) {
+    lp.innerHTML = '<p style="color:var(--muted);font-size:.9rem">No properties listed yet. <a href="login.html">Sign in</a> to get started.</p>';
+  } else {
+    lp.innerHTML = latest.map(p => `
+      <a href="dashboard.html" class="pcard" style="text-decoration:none">
+        <div class="pcard-img">${icons[p.type]||'🏠'}
+          <span class="pbadge ${p.listing_type}">${p.listing_type==='rent'?'For Rent':'For Sale'}</span>
+        </div>
+        <div class="pcard-body">
+          <h3>${p.title}</h3>
+          <div class="loc">📍 ${p.location}</div>
+          <div class="price">$${Number(p.price).toLocaleString()} <span>${p.listing_type==='rent'?'/ mo':'sale'}</span></div>
+        </div>
+      </a>`).join('');
+  }
+
+  // Dynamic feature cards based on real data
+  const featData = [
+    { icon:'🏠', title: properties.length + ' Properties', desc: forSale.length + ' for sale and ' + forRent.length + ' for rent across all locations.', link:'dashboard.html' },
+    { icon:'🔨', title: projects.filter(p=>p.status==='ongoing').length + ' Ongoing Projects', desc: 'Active developments you can invest in or track right now.', link:'dashboard.html#projs-ongoing' },
+    { icon:'📐', title: projects.filter(p=>p.status==='planned').length + ' Planned Projects', desc: 'Upcoming developments — get in early before they launch.', link:'dashboard.html#projs-planned' },
+    { icon:'✅', title: projects.filter(p=>p.status==='previous').length + ' Completed Projects', desc: 'A track record of successfully delivered developments.', link:'dashboard.html#projs-previous' },
+  ];
+  document.getElementById('featGrid').innerHTML = featData.map(f => `
+    <a href="${f.link}" class="feat-card" style="text-decoration:none;display:block;cursor:pointer">
+      <div class="feat-icon">${f.icon}</div>
+      <h3>${f.title}</h3>
+      <p>${f.desc}</p>
+    </a>`).join('');
+}
+
+loadHomepage();
+</script>
+</body>
+</html>

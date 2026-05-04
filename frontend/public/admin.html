@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Panel — LuxEstate</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1E2A38;--gold:#C8A96A;--goldd:#b8944f;--bg:#F8F9FA;--white:#fff;--border:#e2e8f0;--text:#343A40;--muted:#6c757d;--r:10px;--rs:6px}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+
+.nav{background:var(--navy);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;position:sticky;top:0;z-index:99;box-shadow:0 2px 16px rgba(0,0,0,.3)}
+.nav-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.nav-logo{width:34px;height:34px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.nav-name{font-size:1.2rem;font-weight:700;color:#fff}
+.nav-name em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:.1rem}
+.nav-links a{color:#b0bec5;text-decoration:none;font-size:.88rem;font-weight:500;padding:.4rem .85rem;border-radius:var(--rs);transition:.2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.nav-avatar{width:32px;height:32px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:700;font-size:.78rem}
+
+.btn{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem 1.2rem;border-radius:var(--rs);font-size:.85rem;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:.2s;font-family:inherit;white-space:nowrap}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:var(--goldd);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}.btn-outline:hover{background:var(--gold);color:var(--navy)}
+.btn-sm{padding:.3rem .75rem;font-size:.8rem}
+.btn-danger{background:#dc3545;color:#fff}.btn-danger:hover{background:#c82333}
+.btn-success{background:#28a745;color:#fff}.btn-success:hover{background:#218838}
+
+.wrap{max-width:1180px;margin:0 auto;padding:2.5rem 2rem}
+.page-label{font-size:.75rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:.3rem}
+.page-title{font-size:1.6rem;font-weight:800;color:var(--navy);margin-bottom:2rem}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.1rem;margin-bottom:2.5rem}
+.scard{background:var(--white);border-radius:var(--r);padding:1.2rem 1.4rem;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.07);display:flex;align-items:center;gap:1rem}
+.sicon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.sicon.g{background:rgba(200,169,106,.12)}
+.sicon.b{background:rgba(30,42,56,.08)}
+.sicon.gr{background:rgba(40,167,69,.1)}
+.sicon.r{background:rgba(220,53,69,.1)}
+.snum{font-size:1.55rem;font-weight:800;color:var(--navy);line-height:1}
+.slbl{font-size:.78rem;color:var(--muted);margin-top:.15rem}
+
+/* TABS */
+.tabs{display:flex;border-bottom:2px solid var(--border);margin-bottom:2rem}
+.tab{padding:.65rem 1.3rem;background:none;border:none;font-size:.88rem;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.2s;font-family:inherit}
+.tab:hover{color:var(--navy)}
+.tab.on{color:var(--navy);border-bottom-color:var(--gold);font-weight:700}
+.panel{display:none}.panel.on{display:block}
+
+/* TABLE */
+.tbox{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.07);overflow:hidden;margin-bottom:1.5rem}
+.thead{padding:1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.thead h3{font-size:.95rem;font-weight:700;color:var(--navy)}
+table{width:100%;border-collapse:collapse}
+thead{background:#f8fafc}
+th{padding:.7rem 1.2rem;text-align:left;font-size:.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border)}
+td{padding:.85rem 1.2rem;font-size:.85rem;color:var(--text);border-bottom:1px solid #f1f5f9}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafbfc}
+
+/* BADGES */
+.badge{display:inline-flex;padding:.18rem .6rem;border-radius:20px;font-size:.72rem;font-weight:700;text-transform:capitalize}
+.badge.available,.badge.active,.badge.approved,.badge.ongoing{background:#d4edda;color:#155724}
+.badge.pending,.badge.planned{background:#fff3cd;color:#856404}
+.badge.rejected,.badge.sold{background:#f8d7da;color:#721c24}
+.badge.rented{background:#cfe2ff;color:#084298}
+.badge.previous{background:#e2e3e5;color:#383d41}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:1rem}
+.overlay.on{display:flex}
+.modal{background:var(--white);border-radius:var(--r);padding:2rem;width:100%;max-width:460px;box-shadow:0 8px 40px rgba(0,0,0,.2);animation:up .22s ease}
+@keyframes up{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.mhead h3{font-size:1.05rem;font-weight:700;color:var(--navy)}
+.mclose{background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--muted)}
+.mclose:hover{color:var(--text)}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:.35rem}
+.fg input,.fg select,.fg textarea{width:100%;padding:.68rem .85rem;border:1.5px solid var(--border);border-radius:var(--rs);font-size:.88rem;color:var(--text);background:var(--bg);font-family:inherit;transition:.2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,169,106,.15)}
+.fg textarea{resize:vertical;min-height:80px}
+.mfoot{display:flex;gap:.75rem;justify-content:flex-end;margin-top:.5rem}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.75rem;right:1.75rem;background:var(--navy);color:#fff;padding:.8rem 1.4rem;border-radius:8px;font-size:.87rem;box-shadow:0 6px 24px rgba(0,0,0,.2);z-index:300;animation:up .25s ease;max-width:300px}
+.toast.ok{border-left:4px solid #28a745}
+.toast.err{border-left:4px solid #dc3545}
+
+.footer{background:var(--navy);color:#607d8b;text-align:center;padding:1.5rem;font-size:.8rem;margin-top:3rem}
+.footer strong{color:var(--gold)}
+
+@media(max-width:600px){.nav{padding:0 1rem}.nav-links{display:none}.stats{grid-template-columns:1fr 1fr}.wrap{padding:1.5rem 1rem}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">🏠</div>
+    <div class="nav-name">Lux<em>Estate</em></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Properties</a>
+    <a href="admin.html">Admin</a>
+  </div>
+  <div class="nav-right" id="navRight"></div>
+</nav>
+
+<div class="wrap">
+  <div class="page-label">Admin</div>
+  <div class="page-title">Control Panel</div>
+
+  <div class="stats">
+    <div class="scard"><div class="sicon g">🏠</div><div><div class="snum" id="sProps">—</div><div class="slbl">Properties</div></div></div>
+    <div class="scard"><div class="sicon b">🏗️</div><div><div class="snum" id="sProjs">—</div><div class="slbl">Projects</div></div></div>
+    <div class="scard"><div class="sicon gr">📋</div><div><div class="snum" id="sApps">—</div><div class="slbl">Applications</div></div></div>
+    <div class="scard"><div class="sicon r">⏳</div><div><div class="snum" id="sPend">—</div><div class="slbl">Pending</div></div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" onclick="sw('tp',this)">🏠 Properties</button>
+    <button class="tab" onclick="sw('ta',this)">📋 Applications</button>
+    <button class="tab" onclick="sw('tpr',this)">🏗️ Projects</button>
+  </div>
+
+  <div id="tp" class="panel on">
+    <div class="tbox">
+      <div class="thead"><h3>All Properties</h3><button class="btn btn-gold btn-sm" onclick="openM('mp')">+ Add Property</button></div>
+      <table><thead><tr><th>Title</th><th>Location</th><th>Price</th><th>Type</th><th>Listing</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="tProps"></tbody></table>
+    </div>
+  </div>
+
+  <div id="ta" class="panel">
+    <div class="tbox">
+      <div class="thead"><h3>All Applications</h3></div>
+      <table><thead><tr><th>User</th><th>Property</th><th>Message</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="tApps"></tbody></table>
+    </div>
+  </div>
+
+  <div id="tpr" class="panel">
+    <div class="tbox">
+      <div class="thead"><h3>All Projects</h3><button class="btn btn-gold btn-sm" onclick="openM('mpr')">+ Add Project</button></div>
+      <table><thead><tr><th>Title</th><th>Description</th><th>Budget</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="tProjs"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<!-- Add Property Modal -->
+<div id="mp" class="overlay">
+  <div class="modal">
+    <div class="mhead"><h3>Add Property</h3><button class="mclose" onclick="closeM('mp')">✕</button></div>
+    <div class="fg"><label>Title</label><input id="pTitle" placeholder="e.g. Modern Apartment in Downtown"/></div>
+    <div class="fg"><label>Location</label><input id="pLoc" placeholder="e.g. New York, NY"/></div>
+    <div class="fg"><label>Price ($)</label><input id="pPrice" type="number" placeholder="250000"/></div>
+    <div class="fg"><label>Listing Type</label>
+      <select id="pListingType"><option value="own">For Sale / Own</option><option value="rent">For Rent</option></select>
+    </div>
+    <div class="fg"><label>Type</label>
+      <select id="pType"><option value="apartment">Apartment</option><option value="house">House</option><option value="villa">Villa</option><option value="commercial">Commercial</option><option value="land">Land</option></select>
+    </div>
+    <div class="fg"><label>Description</label><textarea id="pDesc" placeholder="Brief description..."></textarea></div>
+    <div class="mfoot">
+      <button class="btn btn-outline" onclick="closeM('mp')">Cancel</button>
+      <button class="btn btn-gold" onclick="addProp()">Add Property →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Project Modal -->
+<div id="mpr" class="overlay">
+  <div class="modal">
+    <div class="mhead"><h3>Add Project</h3><button class="mclose" onclick="closeM('mpr')">✕</button></div>
+    <div class="fg"><label>Title</label><input id="prTitle" placeholder="e.g. Riverside Towers"/></div>
+    <div class="fg"><label>Budget ($)</label><input id="prBudget" type="number" placeholder="1000000"/></div>
+    <div class="fg"><label>Status</label>
+      <select id="prStatus"><option value="ongoing">Ongoing</option><option value="planned">Planned</option><option value="previous">Previous</option></select>
+    </div>
+    <div class="fg"><label>Description</label><textarea id="prDesc" placeholder="Project details..."></textarea></div>
+    <div class="mfoot">
+      <button class="btn btn-outline" onclick="closeM('mpr')">Cancel</button>
+      <button class="btn btn-gold" onclick="addProj()">Add Project →</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">© 2025 <strong>LuxEstate</strong>. All rights reserved.</footer>
+
+<script src="../assets/js/api.js"></script>
+<script>
+// Nav
+const user = JSON.parse(localStorage.getItem('user'));
+const nr = document.getElementById('navRight');
+if (user) {
+  const ini = user.name.split(' ').map(x=>x[0]).join('').toUpperCase().slice(0,2);
+  nr.innerHTML = `<div class="nav-avatar">${ini}</div>
+    <span style="color:#b0bec5;font-size:.85rem">${user.name}</span>
+    <button class="btn btn-gold btn-sm" onclick="logout()">Logout</button>`;
+}
+function logout(){localStorage.clear();location.href='login.html'}
+
+// Tabs
+function sw(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// Modals
+function openM(id){document.getElementById(id).classList.add('on')}
+function closeM(id){document.getElementById(id).classList.remove('on')}
+
+// Toast
+function toast(msg,type='ok'){
+  const t=document.createElement('div');t.className='toast '+type;t.textContent=msg;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),3200);
+}
+
+const icons={apartment:'🏢',house:'🏡',villa:'🏰',commercial:'🏬',land:'🌿'};
+
+// Load properties
+async function loadProps(){
+  const data=await api.get('/properties');
+  document.getElementById('sProps').textContent=data.length;
+  document.getElementById('tProps').innerHTML=data.map(p=>`
+    <tr>
+      <td><strong>${p.title}</strong></td>
+      <td>📍 ${p.location}</td>
+      <td>$${Number(p.price).toLocaleString()}</td>
+      <td>${icons[p.type]||'🏠'} ${p.type}</td>
+      <td><span class="badge" style="background:${p.listing_type==='rent'?'#cfe2ff':'#d1e7dd'};color:${p.listing_type==='rent'?'#084298':'#0a3622'}">${p.listing_type==='rent'?'For Rent':'For Sale'}</span></td>
+      <td><span class="badge ${p.status}">${p.status}</span></td>
+      <td><button class="btn btn-danger btn-sm" onclick="delProp(${p.id})">Delete</button></td>
+    </tr>`).join('');
+}
+
+// Load applications
+async function loadApps(){
+  const data=await api.get('/applications');
+  document.getElementById('sApps').textContent=data.length;
+  document.getElementById('sPend').textContent=data.filter(a=>a.status==='pending').length;
+  document.getElementById('tApps').innerHTML=data.map(a=>`
+    <tr>
+      <td>User #${a.user_id}</td>
+      <td>Property #${a.property_id}</td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.message}</td>
+      <td><span class="badge ${a.status}">${a.status}</span></td>
+      <td style="display:flex;gap:.4rem;flex-wrap:wrap">
+        ${a.status==='pending'
+          ?`<button class="btn btn-success btn-sm" onclick="setStatus(${a.id},'approved')">Approve</button>
+             <button class="btn btn-danger btn-sm" onclick="setStatus(${a.id},'rejected')">Reject</button>`
+          :'—'}
+      </td>
+    </tr>`).join('');
+}
+
+// Load projects
+async function loadProjs(){
+  const data=await api.get('/projects');
+  document.getElementById('sProjs').textContent=data.length;
+  document.getElementById('tProjs').innerHTML=data.map(p=>`
+    <tr>
+      <td><strong>${p.title}</strong></td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.description||'—'}</td>
+      <td>$${Number(p.budget).toLocaleString()}</td>
+      <td><span class="badge ${p.status}">${p.status}</span></td>
+      <td><button class="btn btn-danger btn-sm" onclick="delProj(${p.id})">Delete</button></td>
+    </tr>`).join('');
+}
+
+async function setStatus(id,status){
+  await api.patch('/applications/'+id+'/status',{status});
+  loadApps();
+  toast(status==='approved'?'✅ Approved':'❌ Rejected', status==='approved'?'ok':'err');
+}
+
+async function delProp(id){
+  if(!confirm('Delete this property?'))return;
+  await api.delete('/properties/'+id);
+  loadProps();toast('🗑️ Property deleted');
+}
+
+async function delProj(id){
+  if(!confirm('Delete this project?'))return;
+  await api.delete('/projects/'+id);
+  loadProjs();toast('🗑️ Project deleted');
+}
+
+async function addProp(){
+  const body={title:document.getElementById('pTitle').value,location:document.getElementById('pLoc').value,
+    price:parseFloat(document.getElementById('pPrice').value),type:document.getElementById('pType').value,
+    listing_type:document.getElementById('pListingType').value,
+    description:document.getElementById('pDesc').value};
+  const res=await api.post('/properties',body);
+  closeM('mp');
+  toast(res.id?'✅ Property added!':'❌ '+(res.error||'Failed'),res.id?'ok':'err');
+  if(res.id)loadProps();
+}
+
+async function addProj(){
+  const body={title:document.getElementById('prTitle').value,budget:parseFloat(document.getElementById('prBudget').value),
+    status:document.getElementById('prStatus').value,
+    description:document.getElementById('prDesc').value};
+  const res=await api.post('/projects',body);
+  closeM('mpr');
+  toast(res.id?'✅ Project added!':'❌ '+(res.error||'Failed'),res.id?'ok':'err');
+  if(res.id)loadProjs();
+}
+
+loadProps();loadApps();loadProjs();
+</script>
+</body>
+</html>

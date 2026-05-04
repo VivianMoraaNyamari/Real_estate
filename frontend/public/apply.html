@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Apply — LuxEstate</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1E2A38;--gold:#C8A96A;--goldd:#b8944f;--bg:#F8F9FA;--white:#fff;--border:#e2e8f0;--text:#343A40;--muted:#6c757d;--rs:6px;--r:12px}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+.nav{background:var(--navy);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;position:sticky;top:0;z-index:99;box-shadow:0 2px 16px rgba(0,0,0,.3)}
+.nav-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.nav-logo{width:34px;height:34px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.nav-name{font-size:1.2rem;font-weight:700;color:#fff}
+.nav-name em{color:var(--gold);font-style:normal}
+.btn{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem 1.2rem;border-radius:var(--rs);font-size:.85rem;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:.2s;font-family:inherit}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:var(--goldd);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}.btn-outline:hover{background:var(--gold);color:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{opacity:.85}
+.btn-sm{padding:.3rem .75rem;font-size:.8rem}
+
+/* HERO BANNER */
+.prop-banner{height:280px;position:relative;overflow:hidden}
+.prop-banner img{width:100%;height:100%;object-fit:cover}
+.prop-banner-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75) 0%,rgba(0,0,0,.2) 60%,transparent 100%)}
+.prop-banner-info{position:absolute;bottom:0;left:0;right:0;padding:1.5rem 2rem;color:#fff}
+.prop-banner-info .type-badge{display:inline-block;padding:.25rem .75rem;border-radius:20px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.6rem}
+.type-badge.rent{background:#0d6efd}
+.type-badge.own{background:#198754}
+.prop-banner-info h1{font-size:1.6rem;font-weight:800;margin-bottom:.3rem}
+.prop-banner-info p{font-size:.88rem;opacity:.85}
+
+/* LAYOUT */
+.wrap{max-width:860px;margin:0 auto;padding:2rem}
+.two-col{display:grid;grid-template-columns:1fr 340px;gap:1.5rem;align-items:start}
+
+/* PROPERTY DETAIL CARD */
+.detail-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07);position:sticky;top:80px}
+.detail-card-head{padding:1.25rem 1.4rem;border-bottom:1px solid var(--border)}
+.detail-card-head h3{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.25rem}
+.detail-card-head .loc{font-size:.82rem;color:var(--muted)}
+.detail-price{padding:1rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:baseline;gap:.4rem}
+.detail-price .amount{font-size:1.5rem;font-weight:800;color:var(--navy)}
+.detail-price .per{font-size:.8rem;color:var(--muted)}
+.detail-desc{padding:1rem 1.4rem;border-bottom:1px solid var(--border)}
+.detail-desc p{font-size:.85rem;color:var(--muted);line-height:1.6}
+.detail-meta{padding:1rem 1.4rem;display:flex;flex-direction:column;gap:.5rem}
+.detail-meta-row{display:flex;justify-content:space-between;font-size:.82rem}
+.detail-meta-row .lbl{color:var(--muted)}
+.detail-meta-row .val{font-weight:600;color:var(--navy)}
+
+/* FORM SECTION */
+.form-section{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.07);overflow:hidden;margin-bottom:1.25rem}
+.form-section-head{background:#f8fafc;padding:.9rem 1.4rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.6rem}
+.form-section-head .ico{width:28px;height:28px;background:rgba(200,169,106,.12);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.form-section-head h3{font-size:.88rem;font-weight:700;color:var(--navy)}
+.form-section-body{padding:1.25rem 1.4rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{margin-bottom:.9rem}
+.fg:last-child{margin-bottom:0}
+.fg label{display:block;font-size:.75rem;font-weight:600;color:var(--text);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.4px}
+.fg input,.fg select,.fg textarea{width:100%;padding:.65rem .85rem;border:1.5px solid var(--border);border-radius:var(--rs);font-size:.88rem;color:var(--text);background:var(--bg);font-family:inherit;transition:.2s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,169,106,.15)}
+.fg textarea{resize:vertical;min-height:100px}
+.fg .hint{font-size:.72rem;color:var(--muted);margin-top:.25rem}
+
+/* CHECKBOX */
+.check-row{display:flex;align-items:flex-start;gap:.65rem;margin-top:.5rem}
+.check-row input[type=checkbox]{width:15px;height:15px;margin-top:.2rem;accent-color:var(--gold);flex-shrink:0}
+.check-row label{font-size:.8rem;color:var(--muted);line-height:1.5}
+
+/* SUBMIT BAR */
+.submit-bar{background:var(--white);border-radius:var(--r);border:1px solid var(--border);padding:1.25rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.submit-bar p{font-size:.8rem;color:var(--muted)}
+.submit-btn{padding:.75rem 2.2rem;background:var(--gold);color:var(--navy);border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.submit-btn:hover{background:var(--goldd);transform:translateY(-1px);box-shadow:0 4px 14px rgba(200,169,106,.4)}
+
+.err{color:#dc3545;font-size:.82rem;margin-top:.75rem;text-align:center}
+
+/* SUCCESS */
+.success-screen{display:none;text-align:center;padding:5rem 2rem}
+.success-screen .si{font-size:4rem;margin-bottom:1rem}
+.success-screen h2{font-size:1.5rem;font-weight:800;color:var(--navy);margin-bottom:.5rem}
+.success-screen p{color:var(--muted);font-size:.9rem;margin-bottom:1.5rem}
+
+/* RENTAL ONLY / PURCHASE ONLY fields */
+.rental-only,.purchase-only{display:none}
+
+.footer{background:var(--navy);color:#607d8b;text-align:center;padding:1.5rem;font-size:.8rem;margin-top:3rem}
+.footer strong{color:var(--gold)}
+
+@media(max-width:700px){.two-col{grid-template-columns:1fr}.detail-card{position:static}.row2{grid-template-columns:1fr}.prop-banner{height:200px}.prop-banner-info h1{font-size:1.2rem}.wrap{padding:1.25rem 1rem}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">🏠</div>
+    <div class="nav-name">Lux<em>Estate</em></div>
+  </a>
+  <div style="display:flex;gap:.75rem;align-items:center">
+    <a href="dashboard.html" class="btn btn-outline btn-sm">← Back to Listings</a>
+    <span id="navUser" style="color:#b0bec5;font-size:.85rem"></span>
+  </div>
+</nav>
+
+<!-- Property Banner -->
+<div class="prop-banner">
+  <img id="bannerImg" src="" alt="Property"/>
+  <div class="prop-banner-overlay"></div>
+  <div class="prop-banner-info">
+    <div class="type-badge" id="typeBadge"></div>
+    <h1 id="bannerTitle">Loading...</h1>
+    <p id="bannerMeta"></p>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="mainContent">
+    <div class="two-col">
+
+      <!-- LEFT: Application Form -->
+      <div id="appForm">
+
+        <div id="formTitle" style="margin-bottom:1.25rem">
+          <div style="font-size:.75rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:.3rem" id="formLabel"></div>
+          <div style="font-size:1.4rem;font-weight:800;color:var(--navy)" id="formHeading"></div>
+        </div>
+
+        <!-- Personal Info -->
+        <div class="form-section">
+          <div class="form-section-head"><div class="ico">👤</div><h3>Personal Information</h3></div>
+          <div class="form-section-body">
+            <div class="row2">
+              <div class="fg"><label>Full Name *</label><input type="text" id="fullName" placeholder="John Doe" required/></div>
+              <div class="fg"><label>Email Address *</label><input type="email" id="email" placeholder="you@example.com" required/></div>
+            </div>
+            <div class="row2">
+              <div class="fg"><label>Phone Number</label><input type="tel" id="phone" placeholder="+1 (555) 000-0000"/></div>
+              <div class="fg"><label>ID / Passport Number</label><input type="text" id="idNumber" placeholder="Optional"/></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rental-specific fields -->
+        <div class="form-section rental-only" id="rentalSection">
+          <div class="form-section-head"><div class="ico">🔑</div><h3>Rental Details</h3></div>
+          <div class="form-section-body">
+            <div class="row2">
+              <div class="fg"><label>Preferred Move-in Date</label><input type="date" id="moveInDate"/></div>
+              <div class="fg"><label>Lease Duration</label>
+                <select id="leaseDuration">
+                  <option value="">Select duration</option>
+                  <option value="6-months">6 Months</option>
+                  <option value="1-year">1 Year</option>
+                  <option value="2-years">2 Years</option>
+                  <option value="flexible">Flexible</option>
+                </select>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="fg"><label>Number of Occupants</label><input type="number" id="occupants" placeholder="e.g. 2" min="1"/></div>
+              <div class="fg"><label>Pets?</label>
+                <select id="pets">
+                  <option value="no">No pets</option>
+                  <option value="yes">Yes, I have pets</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Purchase-specific fields -->
+        <div class="form-section purchase-only" id="purchaseSection">
+          <div class="form-section-head"><div class="ico">🏡</div><h3>Purchase Details</h3></div>
+          <div class="form-section-body">
+            <div class="row2">
+              <div class="fg"><label>Purchase Timeline</label>
+                <select id="timeline">
+                  <option value="">Select timeline</option>
+                  <option value="asap">As soon as possible</option>
+                  <option value="1-3months">1–3 Months</option>
+                  <option value="3-6months">3–6 Months</option>
+                  <option value="6months+">6+ Months</option>
+                </select>
+              </div>
+              <div class="fg"><label>Financing Method</label>
+                <select id="financing">
+                  <option value="">Select method</option>
+                  <option value="cash">Cash / Full Payment</option>
+                  <option value="mortgage">Mortgage / Loan</option>
+                  <option value="installment">Installment Plan</option>
+                </select>
+              </div>
+            </div>
+            <div class="fg"><label>Pre-approval / Proof of Funds</label>
+              <select id="preApproval">
+                <option value="">Select status</option>
+                <option value="yes">Yes, I have pre-approval</option>
+                <option value="in-progress">In progress</option>
+                <option value="no">Not yet</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Financial Info -->
+        <div class="form-section">
+          <div class="form-section-head"><div class="ico">💼</div><h3>Employment</h3></div>
+          <div class="form-section-body">
+            <div class="fg">
+              <label>Employment Status</label>
+              <select id="employment">
+                <option value="">Select status</option>
+                <option value="employed">Employed (Full-time)</option>
+                <option value="part-time">Employed (Part-time)</option>
+                <option value="self-employed">Self-Employed</option>
+                <option value="retired">Retired</option>
+                <option value="student">Student</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message -->
+        <div class="form-section">
+          <div class="form-section-head"><div class="ico">✉️</div><h3>Additional Requests</h3></div>
+          <div class="form-section-body">
+            <div class="fg">
+              <label>Any Additional Requests or Comments</label>
+              <textarea id="message" placeholder="Any special requests, questions, or additional information you'd like to share..."></textarea>
+            </div>
+            <div class="check-row">
+              <input type="checkbox" id="agree"/>
+              <label for="agree">I confirm all information is accurate and consent to being contacted regarding this application.</label>
+            </div>
+          </div>
+        </div>
+
+        <div id="formError" class="err"></div>
+
+        <div class="submit-bar">
+          <p>🔒 Your data is secure and only shared with the property owner.</p>
+          <button class="submit-btn" onclick="submitApp()">Submit Application →</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Property Detail Card -->
+      <div class="detail-card">
+        <div class="detail-card-head">
+          <h3 id="detailTitle">—</h3>
+          <div class="loc" id="detailLoc">—</div>
+        </div>
+        <div class="detail-price">
+          <div class="amount" id="detailPrice">—</div>
+          <div class="per" id="detailPer">—</div>
+        </div>
+        <div class="detail-desc">
+          <p id="detailDesc">—</p>
+        </div>
+        <div class="detail-meta">
+          <div class="detail-meta-row"><span class="lbl">Type</span><span class="val" id="detailType">—</span></div>
+          <div class="detail-meta-row"><span class="lbl">Listing</span><span class="val" id="detailListing">—</span></div>
+          <div class="detail-meta-row"><span class="lbl">Status</span><span class="val" id="detailStatus">—</span></div>
+          <div class="detail-meta-row"><span class="lbl">Listed</span><span class="val" id="detailDate">—</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Success Screen -->
+  <div class="success-screen" id="successScreen">
+    <div class="si">🎉</div>
+    <h2>Application Submitted!</h2>
+    <p>Your application has been received. We'll review it and get back to you shortly.</p>
+    <a href="dashboard.html#apps" class="btn btn-gold" style="margin-right:.5rem">View My Applications →</a>
+    <a href="dashboard.html" class="btn btn-outline">Browse More Properties</a>
+  </div>
+</div>
+
+<footer class="footer">© 2025 <strong>LuxEstate</strong>. All rights reserved.</footer>
+
+<script src="../assets/js/api.js"></script>
+<script>
+const params   = new URLSearchParams(location.search);
+const propId   = params.get('id');
+const listType = params.get('type'); // 'rent' or 'own'
+const user     = JSON.parse(localStorage.getItem('user'));
+
+// Nav
+if (user) document.getElementById('navUser').textContent = user.name;
+
+// Property image map by type
+const imgMap = {
+  apartment: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=900&q=80',
+  house:     'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900&q=80',
+  villa:     'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=900&q=80',
+  commercial:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=900&q=80',
+  land:      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80',
+};
+
+// Show rental or purchase specific fields
+function setupForm(type) {
+  const isRent = type === 'rent';
+  document.querySelectorAll('.rental-only').forEach(el => el.style.display = isRent ? 'block' : 'none');
+  document.querySelectorAll('.purchase-only').forEach(el => el.style.display = !isRent ? 'block' : 'none');
+
+  const badge = document.getElementById('typeBadge');
+  badge.textContent = isRent ? '🔑 For Rent' : '🏡 For Sale';
+  badge.className = 'type-badge ' + (isRent ? 'rent' : 'own');
+
+  document.getElementById('formLabel').textContent = isRent ? 'Rental Application' : 'Purchase Application';
+  document.getElementById('formHeading').textContent = isRent ? 'Apply to Rent This Property' : 'Apply to Purchase This Property';
+}
+
+// Load property details
+async function loadProperty() {
+  if (!propId) return;
+  const p = await api.get('/properties/' + propId);
+  if (!p || p.error) return;
+
+  const type = p.listing_type || listType || 'own';
+  setupForm(type);
+
+  // Banner
+  document.getElementById('bannerImg').src = imgMap[p.type] || imgMap.house;
+  document.getElementById('bannerTitle').textContent = p.title;
+  document.getElementById('bannerMeta').textContent = '📍 ' + p.location + '  •  ' + p.type;
+
+  // Detail card
+  document.getElementById('detailTitle').textContent = p.title;
+  document.getElementById('detailLoc').textContent = '📍 ' + p.location;
+  document.getElementById('detailPrice').textContent = '$' + Number(p.price).toLocaleString();
+  document.getElementById('detailPer').textContent = type === 'rent' ? '/ month' : 'sale price';
+  document.getElementById('detailDesc').textContent = p.description || 'A premium ' + p.type + ' located in ' + p.location + '. Contact us for a viewing.';
+  document.getElementById('detailType').textContent = p.type.charAt(0).toUpperCase() + p.type.slice(1);
+  document.getElementById('detailListing').textContent = type === 'rent' ? 'For Rent' : 'For Sale';
+  document.getElementById('detailStatus').textContent = p.status;
+  document.getElementById('detailDate').textContent = new Date(p.created_at).toLocaleDateString();
+
+  // Pre-fill user info
+  if (user) {
+    document.getElementById('fullName').value = user.name || '';
+    document.getElementById('email').value = user.email || '';
+  }
+}
+
+async function submitApp() {
+  const errEl = document.getElementById('formError');
+  errEl.textContent = '';
+
+  if (!user) { location.href = 'login.html?redirect=apply.html?id=' + propId + '&type=' + listType; return; }
+  if (!propId) { errEl.textContent = 'No property selected.'; return; }
+
+  const fullName = document.getElementById('fullName').value.trim();
+  const email    = document.getElementById('email').value.trim();
+  const message  = document.getElementById('message').value.trim();
+  const agreed   = document.getElementById('agree').checked;
+
+  if (!fullName || !email) { errEl.textContent = 'Please fill in all required fields.'; return; }
+  if (!agreed) { errEl.textContent = 'Please agree to the terms before submitting.'; return; }
+
+  // Build message with extra context
+  const extras = listType === 'rent'
+    ? `\n\nMove-in: ${document.getElementById('moveInDate').value || 'Flexible'} | Lease: ${document.getElementById('leaseDuration').value || 'TBD'} | Occupants: ${document.getElementById('occupants').value || '1'} | Pets: ${document.getElementById('pets').value}`
+    : `\n\nTimeline: ${document.getElementById('timeline').value || 'TBD'} | Financing: ${document.getElementById('financing').value || 'TBD'} | Pre-approval: ${document.getElementById('preApproval').value || 'TBD'}`;
+
+  const fullMessage = message + extras + `\nEmployment: ${document.getElementById('employment').value || 'N/A'} | Phone: ${document.getElementById('phone').value || 'N/A'}`;
+
+  const res = await api.post('/applications', { property_id: propId, message: fullMessage });
+
+  if (res.id) {
+    document.getElementById('mainContent').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    window.scrollTo(0, 0);
+  } else {
+    errEl.textContent = res.error || 'Submission failed. Please try again.';
+  }
+}
+
+loadProperty();
+</script>
+</body>
+</html>

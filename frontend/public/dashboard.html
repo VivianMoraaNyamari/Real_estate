@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard — LuxEstate</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1E2A38;--gold:#C8A96A;--goldd:#b8944f;--bg:#F8F9FA;--white:#fff;--border:#e2e8f0;--text:#343A40;--muted:#6c757d;--r:10px;--rs:6px}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+
+/* NAV */
+.nav{background:var(--navy);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;position:sticky;top:0;z-index:99;box-shadow:0 2px 16px rgba(0,0,0,.3)}
+.nav-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.nav-logo{width:34px;height:34px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.nav-name{font-size:1.2rem;font-weight:700;color:#fff}
+.nav-name em{color:var(--gold);font-style:normal}
+.nav-links{display:flex;gap:.1rem}
+.nav-links a{color:#b0bec5;text-decoration:none;font-size:.88rem;font-weight:500;padding:.4rem .85rem;border-radius:var(--rs);transition:.2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-right{display:flex;align-items:center;gap:.75rem}
+.nav-avatar{width:32px;height:32px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--navy);font-weight:700;font-size:.78rem}
+.nav-uname{color:#b0bec5;font-size:.85rem}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem 1.2rem;border-radius:var(--rs);font-size:.85rem;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:.2s;font-family:inherit;white-space:nowrap}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:var(--goldd);transform:translateY(-1px);box-shadow:0 4px 14px rgba(200,169,106,.4)}
+.btn-outline{background:transparent;color:var(--gold);border:1.5px solid var(--gold)}.btn-outline:hover{background:var(--gold);color:var(--navy)}
+.btn-sm{padding:.3rem .75rem;font-size:.8rem}
+.btn-full{width:100%;justify-content:center;padding:.7rem}
+
+/* LAYOUT */
+.wrap{max-width:1180px;margin:0 auto;padding:2.5rem 2rem}
+.page-header{margin-bottom:2rem}
+.page-label{font-size:.75rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:.3rem}
+.page-title{font-size:1.6rem;font-weight:800;color:var(--navy)}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:2rem}
+.tab{padding:.65rem 1.3rem;background:none;border:none;font-size:.88rem;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.2s;font-family:inherit}
+.tab:hover{color:var(--navy)}
+.tab.on{color:var(--navy);border-bottom-color:var(--gold);font-weight:700}
+.panel{display:none}.panel.on{display:block}
+
+/* SUB-TABS */
+.subtabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.stab{padding:.4rem 1.1rem;background:var(--white);border:1.5px solid var(--border);border-radius:20px;font-size:.82rem;font-weight:600;color:var(--muted);cursor:pointer;transition:.2s;font-family:inherit}
+.stab:hover{border-color:var(--gold);color:var(--navy)}
+.stab.on{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+
+/* PROPERTY CARDS */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.pcard{background:var(--white);border-radius:var(--r);overflow:hidden;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.07);transition:.25s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,.13)}
+.pcard-img{height:200px;position:relative;overflow:hidden;flex-shrink:0}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.pcard:hover .pcard-img img{transform:scale(1.05)}
+.pcard-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.45) 0%,transparent 60%)}
+.pbadge{position:absolute;top:10px;left:10px;font-size:.68rem;font-weight:700;padding:.22rem .65rem;border-radius:20px;text-transform:uppercase;letter-spacing:.4px;z-index:1}
+.pbadge.available{background:var(--gold);color:var(--navy)}
+.pbadge.sold{background:#dc3545;color:#fff}
+.pbadge.rented{background:#ffc107;color:#333}
+.pbadge-type{position:absolute;top:10px;right:10px;font-size:.68rem;font-weight:700;padding:.22rem .65rem;border-radius:20px;text-transform:uppercase;letter-spacing:.4px;z-index:1}
+.pbadge-type.rent{background:#0d6efd;color:#fff}
+.pbadge-type.own{background:#198754;color:#fff}
+.pcard-body{padding:1.25rem;display:flex;flex-direction:column;flex:1}
+.pcard-body h3{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmeta{font-size:.8rem;color:var(--muted);margin-bottom:.5rem}
+.pdesc{font-size:.82rem;color:var(--muted);line-height:1.55;margin-bottom:.85rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pprice{font-size:1.2rem;font-weight:800;color:var(--navy);margin-bottom:.85rem}
+.pprice span{font-size:.75rem;font-weight:400;color:var(--muted)}
+.pfeats{display:flex;gap:.75rem;font-size:.78rem;color:var(--muted);padding:.6rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:.9rem;flex-wrap:wrap}
+.pcard-actions{display:flex;gap:.5rem;margin-top:auto}
+
+/* PROJECT CARDS */
+.projgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.5rem}
+.projcard{background:var(--white);border-radius:var(--r);padding:1.4rem;border:1px solid var(--border);border-top:3px solid var(--gold);box-shadow:0 1px 4px rgba(0,0,0,.07);transition:.25s}
+.projcard:hover{transform:translateY(-3px);box-shadow:0 6px 24px rgba(0,0,0,.11)}
+.proj-icon{width:44px;height:44px;background:rgba(200,169,106,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:.9rem}
+.projcard h3{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:.4rem}
+.projcard p{font-size:.83rem;color:var(--muted);line-height:1.5;margin-bottom:.9rem}
+.proj-foot{display:flex;justify-content:space-between;align-items:center;padding-top:.7rem;border-top:1px solid var(--border);font-size:.82rem}
+
+/* APP CARDS */
+.applist{display:flex;flex-direction:column;gap:.9rem}
+.appcard{background:var(--white);border-radius:var(--r);padding:1.1rem 1.4rem;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,.07);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.appcard h4{font-size:.9rem;font-weight:700;color:var(--navy);margin-bottom:.2rem}
+.appcard p{font-size:.82rem;color:var(--muted)}
+
+/* STATUS BADGES */
+.badge{display:inline-flex;padding:.18rem .6rem;border-radius:20px;font-size:.72rem;font-weight:700;text-transform:capitalize}
+.badge.available,.badge.active,.badge.approved,.badge.ongoing{background:#d4edda;color:#155724}
+.badge.pending,.badge.planned{background:#fff3cd;color:#856404}
+.badge.rejected,.badge.sold{background:#f8d7da;color:#721c24}
+.badge.rented{background:#cfe2ff;color:#084298}
+.badge.previous{background:#e2e3e5;color:#383d41}
+
+/* EMPTY */
+.empty{text-align:center;padding:3.5rem 1rem;color:var(--muted)}
+.empty .ei{font-size:2.8rem;opacity:.35;margin-bottom:.75rem}
+.empty p{font-size:.9rem}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:1rem}
+.overlay.on{display:flex}
+.modal{background:var(--white);border-radius:var(--r);padding:2rem;width:100%;max-width:460px;box-shadow:0 8px 40px rgba(0,0,0,.2);animation:up .22s ease}
+@keyframes up{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.mhead h3{font-size:1.05rem;font-weight:700;color:var(--navy)}
+.mclose{background:none;border:none;font-size:1.2rem;cursor:pointer;color:var(--muted);line-height:1}
+.mclose:hover{color:var(--text)}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:.35rem}
+.fg textarea{width:100%;padding:.68rem .85rem;border:1.5px solid var(--border);border-radius:var(--rs);font-size:.88rem;color:var(--text);background:var(--bg);font-family:inherit;resize:vertical;min-height:100px;transition:.2s}
+.fg textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,169,106,.15)}
+.mfoot{display:flex;gap:.75rem;justify-content:flex-end;margin-top:.5rem}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.75rem;right:1.75rem;background:var(--navy);color:#fff;padding:.8rem 1.4rem;border-radius:8px;font-size:.87rem;box-shadow:0 6px 24px rgba(0,0,0,.2);z-index:300;animation:up .25s ease;max-width:300px}
+.toast.ok{border-left:4px solid #28a745}
+.toast.err{border-left:4px solid #dc3545}
+
+/* FOOTER */
+.footer{background:var(--navy);color:#607d8b;text-align:center;padding:1.5rem;font-size:.8rem;margin-top:3rem}
+.footer strong{color:var(--gold)}
+
+@media(max-width:600px){.nav{padding:0 1rem}.nav-links{display:none}.pgrid,.projgrid{grid-template-columns:1fr}.wrap{padding:1.5rem 1rem}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">🏠</div>
+    <div class="nav-name">Lux<em>Estate</em></div>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Properties</a>
+  </div>
+  <div class="nav-right" id="navRight"></div>
+</nav>
+
+<div class="wrap">
+  <div class="page-header">
+    <div class="page-label">Your Dashboard</div>
+    <div class="page-title">Explore &amp; Apply</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" onclick="switchTab('props',this)">🏠 Properties</button>
+    <button class="tab" onclick="switchTab('projs',this)">🏗️ Projects</button>
+    <button class="tab" onclick="switchTab('apps',this)">📋 My Applications</button>
+  </div>
+
+  <div id="props" class="panel on">
+    <div class="subtabs">
+      <button class="stab on" onclick="filterProps('own',this)">🏠 Buy / Own</button>
+      <button class="stab" onclick="filterProps('rent',this)">🔑 Rent</button>
+    </div>
+    <div id="propertyList" class="pgrid"></div>
+  </div>
+  <div id="projs" class="panel">
+    <div class="subtabs">
+      <button class="stab on" onclick="filterProjs('ongoing',this)">🔨 Ongoing</button>
+      <button class="stab" onclick="filterProjs('planned',this)">📐 Planned</button>
+      <button class="stab" onclick="filterProjs('previous',this)">✅ Previous</button>
+    </div>
+    <div id="projectList" class="projgrid"></div>
+  </div>
+  <div id="apps" class="panel">
+    <div id="applicationList" class="applist"></div>
+  </div>
+</div>
+
+<!-- Apply Modal -->
+<div id="applyModal" class="overlay">
+  <div class="modal">
+    <div class="mhead">
+      <h3>Submit Application</h3>
+      <button class="mclose" onclick="closeApply()">✕</button>
+    </div>
+    <div class="fg">
+      <label>Your Message</label>
+      <textarea id="applyMsg" placeholder="Tell us why you're interested in this property..."></textarea>
+    </div>
+    <div class="mfoot">
+      <button class="btn btn-outline" onclick="closeApply()">Cancel</button>
+      <button class="btn btn-gold" onclick="submitApp()">Submit Application →</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">© 2025 <strong>LuxEstate</strong>. All rights reserved.</footer>
+
+<script src="../assets/js/api.js"></script>
+<script>
+// Nav
+const user = JSON.parse(localStorage.getItem('user'));
+const nr = document.getElementById('navRight');
+if (user) {
+  const ini = user.name.split(' ').map(x=>x[0]).join('').toUpperCase().slice(0,2);
+  nr.innerHTML = `<div class="nav-avatar">${ini}</div><span class="nav-uname">${user.name}</span>
+    ${user.role==='admin'?'<a href="admin.html" class="btn btn-outline btn-sm">Admin</a>':''}
+    <button class="btn btn-gold btn-sm" onclick="logout()">Logout</button>`;
+} else {
+  nr.innerHTML = `<a href="login.html" class="btn btn-gold btn-sm">Sign In</a>`;
+}
+function logout(){localStorage.clear();location.href='login.html'}
+
+// Tabs
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// Toast
+function toast(msg, type='ok') {
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 3200);
+}
+
+// Apply modal
+let applyId = null;
+function openApply(id) { applyId=id; document.getElementById('applyMsg').value=''; document.getElementById('applyModal').classList.add('on'); }
+function closeApply() { document.getElementById('applyModal').classList.remove('on'); applyId=null; }
+async function submitApp() {
+  const msg = document.getElementById('applyMsg').value.trim();
+  if (!msg) return;
+  const res = await api.post('/applications', {property_id:applyId, message:msg});
+  closeApply();
+  toast(res.id ? '✅ Application submitted!' : '❌ '+(res.error||'Failed'), res.id?'ok':'err');
+}
+
+// Property images by type
+const imgMap = {
+  apartment: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80',
+  house:     'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80',
+  villa:     'https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&q=80',
+  commercial:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80',
+  land:      'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=80',
+};
+
+// Type icons
+const icons = {apartment:'🏢',house:'🏡',villa:'🏰',commercial:'🏬',land:'🌿'};
+
+// All data cache
+let allProperties = [];
+let allProjects = [];
+
+// Filter properties by listing_type
+function filterProps(type, btn) {
+  document.querySelectorAll('.stab').forEach(b => { if(b.closest('#props')) b.classList.remove('on'); });
+  btn.classList.add('on');
+  renderProperties(allProperties.filter(p => p.listing_type === type));
+}
+
+// Filter projects by status
+function filterProjs(status, btn) {
+  document.querySelectorAll('.stab').forEach(b => { if(b.closest('#projs')) b.classList.remove('on'); });
+  btn.classList.add('on');
+  renderProjects(allProjects.filter(p => p.status === status));
+}
+
+// Load properties
+async function loadProperties() {
+  allProperties = await api.get('/properties');
+  renderProperties(allProperties.filter(p => p.listing_type === 'own'));
+}
+
+function renderProperties(data) {
+  const el = document.getElementById('propertyList');
+  if (!data.length) { el.innerHTML='<div class="empty"><div class="ei">🏠</div><p>No properties in this category yet.</p></div>'; return; }
+  el.innerHTML = data.map(p => {
+    const img = imgMap[p.type] || imgMap.house;
+    const isRent = p.listing_type === 'rent';
+    const desc = p.description || 'A premium ' + p.type + ' located in ' + p.location + '. Contact us for more details and a viewing.';
+    return `
+    <div class="pcard">
+      <div class="pcard-img">
+        <img src="${img}" alt="${p.title}" loading="lazy"/>
+        <div class="pcard-img-overlay"></div>
+        <span class="pbadge ${p.status}">${p.status}</span>
+        <span class="pbadge-type ${p.listing_type}">${isRent ? '🔑 For Rent' : '🏡 For Sale'}</span>
+      </div>
+      <div class="pcard-body">
+        <h3>${p.title}</h3>
+        <div class="pmeta">📍 ${p.location}</div>
+        <div class="pdesc">${desc}</div>
+        <div class="pprice">$${Number(p.price).toLocaleString()} <span>${isRent ? '/ month' : 'sale price'}</span></div>
+        <div class="pfeats">
+          <span>🏷️ ${p.type}</span>
+          <span>📅 ${new Date(p.created_at).toLocaleDateString()}</span>
+        </div>
+        <div class="pcard-actions">
+          <a href="apply.html?id=${p.id}&type=${p.listing_type}" class="btn btn-gold btn-full">
+            ${isRent ? '🔑 Apply to Rent' : '🏡 Apply to Buy'} →
+          </a>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// Load projects
+async function loadProjects() {
+  allProjects = await api.get('/projects');
+  renderProjects(allProjects.filter(p => p.status === 'ongoing'));
+}
+
+const projIcons = {ongoing:'🔨',planned:'📐',previous:'✅'};
+const projColors = {ongoing:'#0d6efd',planned:'#fd7e14',previous:'#28a745'};
+
+function renderProjects(data) {
+  const el = document.getElementById('projectList');
+  if (!data.length) { el.innerHTML='<div class="empty"><div class="ei">🏗️</div><p>No projects in this category yet.</p></div>'; return; }
+  el.innerHTML = data.map(p=>`
+    <div class="projcard">
+      <div class="proj-icon" style="background:${projColors[p.status]}18">${projIcons[p.status]||'🏗️'}</div>
+      <h3>${p.title}</h3>
+      <p>${p.description||'No description provided.'}</p>
+      <div class="proj-foot">
+        <strong style="color:var(--navy)">$${Number(p.budget).toLocaleString()}</strong>
+        <span class="badge ${p.status}">${p.status}</span>
+      </div>
+    </div>`).join('');
+}
+
+// Load my applications
+async function loadApps() {
+  const el = document.getElementById('applicationList');
+  const data = await api.get('/applications/mine');
+  if (!data.length) { el.innerHTML='<div class="empty"><div class="ei">📋</div><p>You haven\'t applied to any properties yet.</p></div>'; return; }
+  el.innerHTML = data.map(a=>`
+    <div class="appcard">
+      <div>
+        <h4>Property #${a.property_id}</h4>
+        <p>${a.message}</p>
+        <p style="font-size:.75rem;color:var(--muted);margin-top:.2rem">Applied ${new Date(a.created_at).toLocaleDateString()}</p>
+      </div>
+      <span class="badge ${a.status}">${a.status}</span>
+    </div>`).join('');
+}
+
+loadProperties();
+loadProjects();
+loadApps();
+
+// Handle hash navigation from homepage
+const hash = location.hash;
+if (hash) {
+  const map = {
+    '#props-own':     { tab:'props', stab:'own' },
+    '#props-rent':    { tab:'props', stab:'rent' },
+    '#projs-ongoing': { tab:'projs', stab:'ongoing' },
+    '#projs-planned': { tab:'projs', stab:'planned' },
+    '#projs-previous':{ tab:'projs', stab:'previous' },
+  };
+  const target = map[hash];
+  if (target) {
+    // Switch main tab
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+    document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+    document.getElementById(target.tab).classList.add('on');
+    document.querySelectorAll('.tab').forEach(b=>{
+      if (b.getAttribute('onclick')?.includes("'"+target.tab+"'")) b.classList.add('on');
+    });
+    // Switch subtab after data loads
+    setTimeout(() => {
+      const stabs = document.getElementById(target.tab).querySelectorAll('.stab');
+      stabs.forEach(b => {
+        b.classList.remove('on');
+        if (b.getAttribute('onclick')?.includes("'"+target.stab+"'")) {
+          b.classList.add('on');
+          b.click();
+        }
+      });
+    }, 600);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Register — LuxEstate</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1E2A38;--gold:#C8A96A;--goldd:#b8944f;--bg:#F8F9FA;--white:#fff;--border:#e2e8f0;--text:#343A40;--muted:#6c757d}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+.nav{background:var(--navy);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;box-shadow:0 2px 16px rgba(0,0,0,.3)}
+.nav-brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.nav-logo{width:34px;height:34px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.nav-name{font-size:1.2rem;font-weight:700;color:#fff}
+.nav-name em{color:var(--gold);font-style:normal}
+.btn{display:inline-flex;align-items:center;padding:.45rem 1.1rem;border-radius:6px;font-size:.85rem;font-weight:600;cursor:pointer;border:none;text-decoration:none;transition:.2s;font-family:inherit}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:var(--goldd)}
+.btn-sm{padding:.3rem .75rem;font-size:.8rem}
+
+.page{min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center;padding:2rem;background:linear-gradient(135deg,#eef2f7 0%,#e4eaf2 100%)}
+
+.card{background:var(--white);border-radius:16px;padding:2.5rem 2.25rem;width:100%;max-width:420px;box-shadow:0 8px 40px rgba(0,0,0,.13);border:1px solid var(--border)}
+
+.card-top{text-align:center;margin-bottom:2rem}
+.card-icon{width:58px;height:58px;background:var(--navy);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 1rem}
+.card-top h2{font-size:1.55rem;font-weight:800;color:var(--navy);margin-bottom:.3rem}
+.card-top p{font-size:.85rem;color:var(--muted)}
+
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:.35rem}
+.fg input, .fg select{width:100%;padding:.68rem .85rem;border:1.5px solid var(--border);border-radius:6px;font-size:.9rem;color:var(--text);background:var(--bg);font-family:inherit;transition:.2s}
+.fg input:focus, .fg select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,169,106,.15)}
+
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+
+.submit-btn{width:100%;padding:.78rem;background:var(--gold);color:var(--navy);border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s;margin-top:.25rem}
+.submit-btn:hover{background:var(--goldd);transform:translateY(-1px);box-shadow:0 4px 14px rgba(200,169,106,.4)}
+
+.card-foot{text-align:center;margin-top:1.25rem;font-size:.83rem;color:var(--muted)}
+.card-foot a{color:var(--gold);font-weight:600;text-decoration:none}
+
+.err{color:#dc3545;font-size:.83rem;margin-top:.75rem;text-align:center;min-height:1.2rem}
+.success{color:#28a745;font-size:.83rem;margin-top:.75rem;text-align:center}
+
+.divider{display:flex;align-items:center;gap:.75rem;margin:.5rem 0 1rem}
+.divider hr{flex:1;border:none;border-top:1px solid var(--border)}
+.divider span{font-size:.75rem;color:var(--muted);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="index.html" class="nav-brand">
+    <div class="nav-logo">🏠</div>
+    <div class="nav-name">Lux<em>Estate</em></div>
+  </a>
+  <a href="login.html" class="btn btn-gold btn-sm">Sign In</a>
+</nav>
+
+<div class="page">
+  <div class="card">
+    <div class="card-top">
+      <div class="card-icon">✨</div>
+      <h2>Create Account</h2>
+      <p>Join LuxEstate and find your dream property</p>
+    </div>
+
+    <form id="registerForm">
+      <div class="fg">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="John Doe" required/>
+      </div>
+      <div class="fg">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" required/>
+      </div>
+      <div class="fg">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Min. 6 characters" required minlength="6"/>
+      </div>
+      <div class="fg">
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm" placeholder="Re-enter password" required/>
+      </div>
+      <button type="submit" class="submit-btn">Create Account →</button>
+    </form>
+
+    <div id="error" class="err"></div>
+    <div id="success" class="success"></div>
+
+    <div class="card-foot">Already have an account? <a href="login.html">Sign In</a></div>
+  </div>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name     = document.getElementById('name').value.trim();
+  const email    = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const confirm  = document.getElementById('confirm').value;
+  const errEl    = document.getElementById('error');
+  const sucEl    = document.getElementById('success');
+
+  errEl.textContent = '';
+  sucEl.textContent = '';
+
+  if (password !== confirm) {
+    errEl.textContent = 'Passwords do not match.';
+    return;
+  }
+
+  const res = await api.post('/auth/register', { name, email, password });
+
+  if (res.id) {
+    sucEl.textContent = '✅ Account created! Redirecting to login...';
+    setTimeout(() => location.href = 'login.html', 1500);
+  } else {
+    errEl.textContent = res.error || 'Registration failed. Please try again.';
+  }
+});
+</script>
+</body>
+</html>
